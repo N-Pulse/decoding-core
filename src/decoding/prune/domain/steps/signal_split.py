@@ -31,9 +31,7 @@ class SignalSplit(Step[XdfData, XdfData]):
 
         kept_streams: list[dict] = []
         for stream in data.streams:
-            # Markers carry the task events and are kept for every signal.
             stream_name = stream["info"]["type"][0].lower()
-
             if stream_name == "markers":
                 kept_streams.append(stream)
                 continue
@@ -50,23 +48,18 @@ class SignalSplit(Step[XdfData, XdfData]):
         return super().validate_output(output)
 
 
-
 # ──────────────────────────────────────────────────────
 # 1.1 Subsection: Helper Functions
 # ──────────────────────────────────────────────────────
 def build_filtered_stream(stream: dict, accepted: set[str]) -> dict:
     channels = stream["info"]["desc"][0]["channels"][0]["channel"]
-
-    keep_idx = [
-        i for i, chan in enumerate(channels) if chan["type"][0].lower() in accepted
-    ]
+    keep_idx = [i for i, chan in enumerate(channels) if chan["type"][0].lower() in accepted]
 
     if not keep_idx:
         raise ValueError(f"File is missing any channel labeled: {accepted}")
 
     new_stream = dict(stream)
     new_stream["time_series"] = np.asarray(stream["time_series"])[:, keep_idx]
-
     info = copy.deepcopy(stream["info"])
     info["type"] = [next(iter(accepted)).upper()]
     info["channel_count"] = [str(len(keep_idx))]

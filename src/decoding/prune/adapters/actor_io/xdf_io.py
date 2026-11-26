@@ -23,7 +23,8 @@ def read_xdf(path: Path) -> XdfData:
     )
 
 def write_txt(actor: XdfData, path: Path) -> None:
-    path.write_text(str(actor.path_of_origin), encoding="utf-8")
+    msg = f"{actor.path_of_origin} and {actor.streams[1]["info"]["channel_count"]}"
+    path.write_text(msg, encoding="utf-8")
 
 
 # ================================================================

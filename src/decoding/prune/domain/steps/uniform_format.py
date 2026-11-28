@@ -16,7 +16,7 @@ from ..actors import XdfData, TrialData
 @StepRegistry.register("uniform_format")
 @dataclass
 class UniformFormat(Step[XdfData, TrialData]):
-    no_marker_value: int = -1
+    no_marker_value: int = 0
 
     def run(self, data: XdfData) -> TrialData:
         # 1. Unwraps the data

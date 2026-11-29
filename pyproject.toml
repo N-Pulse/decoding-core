@@ -14,7 +14,8 @@ dependencies = [
     "pypeline @ git+https://github.com/GuilhermeCosta-Ferreira/pypeline.git",
     "pyxdf (>=1.18.0,<2.0.0)",
     "dotenv (>=0.9.9,<0.10.0)",
-    "scipy (>=1.18.1,<2.0.0)"
+    "scipy (>=1.18.1,<2.0.0)",
+    "matplotlib (>=3.11.2,<4.0.0)"
 ]
 
 

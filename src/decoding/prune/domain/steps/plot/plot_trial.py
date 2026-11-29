@@ -9,7 +9,7 @@ from matplotlib.patches import Patch
 from pypeline import Step, StepRegistry
 from dataclasses import dataclass, field
 
-from ..actors import TrialData
+from ...actors import TrialData
 
 
 # ================================================================

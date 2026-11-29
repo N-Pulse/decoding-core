@@ -8,7 +8,7 @@ from typing import ClassVar
 from dataclasses import dataclass
 from pypeline import Step, StepRegistry
 
-from ..actors import Segment
+from ...actors import Segment
 
 
 # ================================================================

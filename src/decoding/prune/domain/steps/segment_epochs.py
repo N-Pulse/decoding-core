@@ -35,7 +35,6 @@ class SegmentEpochs(Step[TrialData, Segment]):
         # 3. Stacks the windows into epochs
         epochs = np.stack([data.signal[:, a:b] for a, b in zip(lo[keep], hi[keep])])
 
-        breakpoint()
         return Segment(
             path_of_origin=data.path_of_origin,
             signal=epochs,

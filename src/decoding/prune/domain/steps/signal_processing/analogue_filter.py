@@ -2,8 +2,8 @@
 # 0. Section: IMPORTS
 # ================================================================
 from pypeline import Step, StepRegistry
+from scipy.signal import butter, sosfilt
 from dataclasses import dataclass, replace
-from scipy.signal import butter, sosfilt, sosfiltfilt
 
 from decoding.prune.types import FilterType
 

@@ -15,6 +15,6 @@ from .file_meta import FileMeta
 class TrialData(FileMeta):
     signal: NDArray  # shape (channels, time)
     markers: NDArray  # shape (, time)
-    markers_onset: NDArray  # shape (markers,), sample index of each marker
+    markers_onset: NDArray   # shape (markers, ), sample index of each marker
     channel_names: list[str]
     sfreq: float

@@ -15,7 +15,7 @@ from ..actors import TrialData, Segment
 @StepRegistry.register("segment_epochs")
 @dataclass
 class SegmentEpochs(Step[TrialData, Segment]):
-    tmin: float = -0.5
+    tmin: float = 0
     tmax: float = 5.0
     drop_labels: list[int] = field(default_factory=list)
 
